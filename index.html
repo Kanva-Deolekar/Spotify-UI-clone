@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!--navigation bar-->
+        <div class="navbar items-center">
+            <!--logo-->
+            <div class="icon flex items-center">
+                <img id="logo" src="Assets/logo.svg" alt="logo" class="invert">
+                <button class="home-button nav-hover">
+                <img id="home-icon" src="Assets/home.svg" alt="home-icon" class="invert">
+                </button>
+                <!--search bar-->
+                <div class="search-bar flex items-center">
+                    <div id="search-icon" class="flex justify-center">
+                        <img src="Assets/search.svg" alt="search-icon" class="invert">
+                    </div>
+                    <input type="text" placeholder="   What do you want to play?" id="search-bar">
+                </div>
+                <!--login/install buttons-->
+                <div class="nav-buttons flex items-center">
+                    <button class="nav-button nav-hover"><b>Premium</b></button>
+                    <button class="nav-button nav-hover"><b>Support</b></button>
+                    <button class="nav-button nav-hover"><b>Download</b></button>
+                    <div class="nav-line nav-hover"></div>
+                    <div class="install-app">
+                        <button class="nav-button nav-hover" style="width: 150px;"><p><i class="fa-regular fa-circle-down"></i><b>Install App</b></p></button>
+                    </div>
+                    <button class="nav-button nav-hover"><b>Sign-up</b></button>
+                    <div class="login items-center flex justify-center">
+                    <button class="login-button">Log in</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container flex">
+            <!--left side box-->
+            <div class="left bg-grey m-1 b-round p-1">
+                <div class="main-content">
+                    <div class="sidebar">
+                        <div class="lib-heading flex items-center justify-center">
+                            <h2>Your Library</h2>
+                            <button class="lib-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                            <div class="song-list-container">
+                            </div>
+                    </div>
+                    <div class="main-view">
+                    </div>
+                </div>
+                <div class="left-footer p-1 flex">
+                    <a href="https://www.spotify.com/in-en/legal/">
+                        <span>Legal</span>
+                    </a>
+                    <a href="https://www.spotify.com/in-en/safetyandprivacy/">
+                        <span>Privacy Center</span>
+                    </a>
+                    <a href="https://www.spotify.com/in-en/legal/privacy-policy/">
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="https://www.spotify.com/in-en/legal/cookies-policy/">
+                        <span>Cookies</span>
+                    </a>
+                    <a href="https://www.spotify.com/in-en/legal/privacy-policy/#s3">
+                        <span>About Ads</span>
+                    </a>
+                    <a href="https://www.spotify.com/in-en/accessibility/">
+                        <span>Accessibility</span>
+                    </a>
+                </div>
+            </div>
+            <!--right side box-->
+            <div class="right bg-grey m-1 b-round p-1">
+                <h1>Trending songs</h1>
+                <div class="trending-grid" id="trendingContainer">
+                </div>
+            </div>
+        </div>
+        <div class="player-bar">
+                    <div class="current-song-display">
+                        <img id="player-art" src="" alt="Album Art" style="display: none;">
+                    <div>
+                        <div id="player-title"></div>
+                        <div id="player-artist">Select a song to play.</div>
+                    </div>
+                </div>
+                <div class="controls-wrapper">
+                    <div class="timecontroller flex items-center justify-center">
+                            <input type="range" min="0" max="100" value="0" id="mySeekbar">
+                            <span id="currentTime">0:00</span>/
+                            <span id="totalTime">0:00</span>
+                    </div>
+                    <div class="volController flex">
+                        <span id="volume-img"><i class="fa-solid fa-volume-high"></i></span>
+                        <input type="range" min="0" max="100" value="50" id="volume">
+                    </div>
+                    <div class="controls">
+                        <span class="control-button" id="previous">⏮</span>
+                        <span class="control-button" id="masterPlayPause">▶</span>
+                        <span class="control-button" id="next">⏭</span>
+                    </div>
+                </div>
+                <div class="audioplayer"></div>
+                    <audio id="audioPlayer" src=""></audio>
+                </div>
+        <script src="script.js"></script>
+</body>
+</html>

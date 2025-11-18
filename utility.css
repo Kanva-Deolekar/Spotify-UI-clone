@@ -1,0 +1,69 @@
+.flex{
+    display:flex;
+}
+
+.justify-center{
+    justify-content: center;
+}
+
+.items-center{
+    align-items: center;
+}
+
+.invert{
+    filter: invert(1);
+}
+
+.bg-grey{
+    background-color: #121212;
+}
+
+.m-1{
+    margin: 7px;
+}
+
+.b-round{
+    border-radius: 7px;
+}
+
+.p-1{
+    padding: 10px;
+}
+
+.font-1{
+    font-size: 1rem;
+}
+
+.card-border{
+    border: 2px solid red;
+    width: 156px;
+    height: 255px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #444;
+    border-radius: 10px;
+    border: 2px solid #121212;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #666;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #444 #121212;
+}
+
+.song-img{
+    height: 45px;
+    width: 50px;
+}
