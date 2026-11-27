@@ -3,113 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotify - Web Player: Music for everyone</title>
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="A personal music library for songs, playlists and discovery.">
+    <title>Orbit — Music for every moment</title>
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="utility.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-    <!--navigation bar-->
-        <div class="navbar items-center">
-            <!--logo-->
-            <div class="icon flex items-center">
-                <img id="logo" src="Assets/logo.svg" alt="logo" class="invert">
-                <button class="home-button nav-hover">
-                <img id="home-icon" src="Assets/home.svg" alt="home-icon" class="invert">
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#" data-view="home" aria-label="Orbit home">
+                <img src="Assets/logo.svg" alt="">
+                <span>orbit</span>
+            </a>
+            <nav class="primary-nav">
+                <button class="nav-link active" data-view="home"><i class="fa-solid fa-house"></i><span>Home</span></button>
+                <button class="nav-link" data-view="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+            </nav>
+            <section class="library">
+                <div class="library-heading">
+                    <button class="nav-link library-link" data-view="library"><i class="fa-solid fa-book-open"></i><span>Your library</span></button>
+                    <button class="icon-button" id="createPlaylist" aria-label="Create playlist" title="Create playlist"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <button class="library-prompt" id="likedShortcut">
+                    <span class="liked-icon"><i class="fa-solid fa-heart"></i></span>
+                    <span><strong>Liked songs</strong><small id="likedCount">Your favorites</small></span>
                 </button>
-                <!--search bar-->
-                <div class="search-bar flex items-center">
-                    <div id="search-icon" class="flex justify-center">
-                        <img src="Assets/search.svg" alt="search-icon" class="invert">
-                    </div>
-                    <input type="text" placeholder="   What do you want to play?" id="search-bar">
+                <div id="playlistNav" class="playlist-nav"></div>
+            </section>
+            <footer class="sidebar-footer">
+                <a href="https://www.spotify.com/legal/" target="_blank" rel="noreferrer">Legal</a>
+                <a href="https://www.spotify.com/safetyandprivacy/" target="_blank" rel="noreferrer">Privacy</a>
+                <a href="https://www.spotify.com/accessibility/" target="_blank" rel="noreferrer">Accessibility</a>
+            </footer>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="history-controls">
+                    <button class="icon-button" id="backButton" aria-label="Go back" title="Go back" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="icon-button" id="forwardButton" aria-label="Go forward" title="Go forward" disabled><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-                <!--login/install buttons-->
-                <div class="nav-buttons flex items-center">
-                    <button class="nav-button nav-hover"><b>Premium</b></button>
-                    <button class="nav-button nav-hover"><b>Support</b></button>
-                    <button class="nav-button nav-hover"><b>Download</b></button>
-                    <div class="nav-line nav-hover"></div>
-                    <div class="install-app">
-                        <button class="nav-button nav-hover" style="width: 150px;"><p><i class="fa-regular fa-circle-down"></i><b>Install App</b></p></button>
-                    </div>
-                    <button class="nav-button nav-hover"><b>Sign-up</b></button>
-                    <div class="login items-center flex justify-center">
-                    <button class="login-button">Log in</button>
+                <label class="search-box" id="searchBox">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchInput" placeholder="What do you want to play?" autocomplete="off" aria-label="Search songs, artists, albums and playlists">
+                    <button class="search-clear icon-button" id="clearSearch" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+                </label>
+                <div class="top-actions">
+                    <button class="text-button" id="premiumButton">Explore Premium</button>
+                    <button class="icon-button profile-button" id="profileButton" aria-label="Profile menu" title="Profile"><i class="fa-regular fa-user"></i></button>
+                    <div class="profile-menu" id="profileMenu" hidden>
+                        <button data-profile-action="account">Account</button>
+                        <button data-profile-action="settings">Settings</button>
+                        <button data-profile-action="about">About Orbit</button>
                     </div>
                 </div>
+            </header>
+            <div class="browse-filters" id="browseFilters" aria-label="Browse categories">
+                <button class="filter-chip selected" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="music">Music</button>
+                <button class="filter-chip" data-filter="playlists">Playlists</button>
+            </div>
+            <div class="view-content" id="viewContent" tabindex="-1"></div>
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+                <button class="nav-link active" data-view="home"><i class="fa-solid fa-house"></i><span>Home</span></button>
+                <button class="nav-link" data-view="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+                <button class="nav-link" data-view="library"><i class="fa-solid fa-book-open"></i><span>Library</span></button>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="player-bar" aria-label="Music player">
+        <div class="now-playing">
+            <img id="playerArt" alt="" hidden>
+            <div class="now-playing-copy"><strong id="playerTitle">Choose a song to get started</strong><span id="playerArtist">Your music, your moments</span></div>
+            <button class="icon-button like-current" id="likeCurrent" aria-label="Like current song" title="Like song" hidden><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="player-center">
+            <div class="transport">
+                <button class="player-control secondary" id="shuffleButton" aria-label="Shuffle" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="player-control" id="previousButton" aria-label="Previous song" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-toggle" id="playButton" aria-label="Play" title="Play"><i class="fa-solid fa-play"></i></button>
+                <button class="player-control" id="nextButton" aria-label="Next song" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="player-control secondary" id="repeatButton" aria-label="Repeat off" title="Repeat off"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="seek-row">
+                <span id="currentTime">0:00</span>
+                <input type="range" min="0" max="1000" value="0" id="seekBar" aria-label="Seek">
+                <span id="totalTime">0:00</span>
             </div>
         </div>
-        <div class="container flex">
-            <!--left side box-->
-            <div class="left bg-grey m-1 b-round p-1">
-                <div class="main-content">
-                    <div class="sidebar">
-                        <div class="lib-heading flex items-center justify-center">
-                            <h2>Your Library</h2>
-                            <button class="lib-btn"><i class="fa-solid fa-plus"></i></button>
-                        </div>
-                            <div class="song-list-container">
-                            </div>
-                    </div>
-                    <div class="main-view">
-                    </div>
-                </div>
-                <div class="left-footer p-1 flex">
-                    <a href="https://www.spotify.com/in-en/legal/">
-                        <span>Legal</span>
-                    </a>
-                    <a href="https://www.spotify.com/in-en/safetyandprivacy/">
-                        <span>Privacy Center</span>
-                    </a>
-                    <a href="https://www.spotify.com/in-en/legal/privacy-policy/">
-                        <span>Privacy Policy</span>
-                    </a>
-                    <a href="https://www.spotify.com/in-en/legal/cookies-policy/">
-                        <span>Cookies</span>
-                    </a>
-                    <a href="https://www.spotify.com/in-en/legal/privacy-policy/#s3">
-                        <span>About Ads</span>
-                    </a>
-                    <a href="https://www.spotify.com/in-en/accessibility/">
-                        <span>Accessibility</span>
-                    </a>
-                </div>
-            </div>
-            <!--right side box-->
-            <div class="right bg-grey m-1 b-round p-1">
-                <h1>Trending songs</h1>
-                <div class="trending-grid" id="trendingContainer">
-                </div>
-            </div>
+        <div class="player-tools">
+            <button class="player-control" id="queueButton" aria-label="Open queue" title="Queue"><i class="fa-solid fa-list"></i></button>
+            <button class="player-control" id="muteButton" aria-label="Mute" title="Volume"><i class="fa-solid fa-volume-high"></i></button>
+            <input type="range" min="0" max="100" value="65" id="volumeSlider" aria-label="Volume">
         </div>
-        <div class="player-bar">
-                    <div class="current-song-display">
-                        <img id="player-art" src="" alt="Album Art" style="display: none;">
-                    <div>
-                        <div id="player-title"></div>
-                        <div id="player-artist">Select a song to play.</div>
-                    </div>
-                </div>
-                <div class="controls-wrapper">
-                    <div class="timecontroller flex items-center justify-center">
-                            <input type="range" min="0" max="100" value="0" id="mySeekbar">
-                            <span id="currentTime">0:00</span>/
-                            <span id="totalTime">0:00</span>
-                    </div>
-                    <div class="volController flex">
-                        <span id="volume-img"><i class="fa-solid fa-volume-high"></i></span>
-                        <input type="range" min="0" max="100" value="50" id="volume">
-                    </div>
-                    <div class="controls">
-                        <span class="control-button" id="previous">⏮</span>
-                        <span class="control-button" id="masterPlayPause">▶</span>
-                        <span class="control-button" id="next">⏭</span>
-                    </div>
-                </div>
-                <div class="audioplayer"></div>
-                    <audio id="audioPlayer" src=""></audio>
-                </div>
-        <script src="script.js"></script>
+    </footer>
+    <aside class="queue-drawer" id="queueDrawer" aria-label="Play queue" hidden>
+        <div class="drawer-heading"><h2>Queue</h2><button class="icon-button" id="closeQueue" aria-label="Close queue"><i class="fa-solid fa-xmark"></i></button></div>
+        <h3>Now playing</h3><div id="queueCurrent"></div>
+        <h3>Up next</h3><div id="queueList"></div>
+        <button class="subtle-button" id="clearQueue">Clear upcoming queue</button>
+    </aside>
+    <dialog id="appDialog" class="app-dialog">
+        <form method="dialog" id="dialogForm">
+            <button class="icon-button dialog-close" value="cancel" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div id="dialogContent"></div>
+        </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <script src="music-data.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
